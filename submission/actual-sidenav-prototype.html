@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actual sidenav proposal — interactive prototype</title>
+<style>
+:root {
+  --palette-gray50: #f6f8fa;
+  --palette-gray80: #f0f4f6;
+  --palette-gray100: #e8ecf0;
+  --palette-gray150: #d4dae0;
+  --palette-gray200: #bdc5cf;
+  --palette-gray300: #98a1ae;
+  --palette-gray400: #747c8b;
+  --palette-gray500: #4d5768;
+  --palette-gray600: #373b4a;
+  --palette-gray700: #242733;
+  --palette-gray800: #141520;
+  --palette-gray900: #080811;
+
+  --palette-navy50: #f7fafc;
+  --palette-navy100: #e8ecf0;
+  --palette-navy150: #d9e2ec;
+  --palette-navy200: #bcccdc;
+  --palette-navy300: #9fb3c8;
+  --palette-navy400: #829ab1;
+  --palette-navy500: #627d98;
+  --palette-navy600: #486581;
+  --palette-navy700: #334e68;
+  --palette-navy800: #243b53;
+  --palette-navy900: #102a43;
+
+  --palette-blue50: #f5fcff;
+  --palette-blue100: #e3f0ff;
+  --palette-blue150: #b3d9ff;
+  --palette-blue200: #8bcafd;
+  --palette-blue300: #66b5fa;
+  --palette-blue400: #40a5f7;
+  --palette-blue500: #2b8fed;
+  --palette-blue600: #1980d4;
+  --palette-blue700: #1271bf;
+  --palette-blue800: #0b5fa3;
+  --palette-blue900: #034388;
+
+  --palette-green50: #fafffd;
+  --palette-green100: #effcf6;
+  --palette-green150: #c6f7e2;
+  --palette-green200: #8eedc7;
+  --palette-green300: #65d6ad;
+  --palette-green400: #3ebd93;
+  --palette-green500: #27ab83;
+  --palette-green600: #199473;
+  --palette-green700: #147d64;
+  --palette-green800: #0c6b58;
+  --palette-green900: #014d40;
+
+  --palette-orange50: #fffefa;
+  --palette-orange100: #fffbea;
+  --palette-orange150: #fff7c4;
+  --palette-orange200: #fcf088;
+  --palette-orange300: #f5e35d;
+  --palette-orange400: #f2d047;
+  --palette-orange500: #e6bb20;
+  --palette-orange600: #d4a31c;
+  --palette-orange700: #b88115;
+  --palette-orange800: #87540d;
+  --palette-orange900: #733309;
+
+  --palette-red50: #fff1f1;
+  --palette-red100: #ffe3e3;
+  --palette-red150: #ffbdbd;
+  --palette-red200: #ff9b9b;
+  --palette-red300: #f86a6a;
+  --palette-red400: #ef4e4e;
+  --palette-red500: #e12d39;
+  --palette-red600: #cf1124;
+  --palette-red700: #ab091e;
+  --palette-red800: #8a041a;
+  --palette-red900: #610316;
+
+  --palette-purple50: #f9f6fe;
+  --palette-purple100: #f2ebfe;
+  --palette-purple125: #e4d4ff;
+  --palette-purple150: #dac4ff;
+  --palette-purple200: #b990ff;
+  --palette-purple300: #a368fc;
+  --palette-purple400: #9446ed;
+  --palette-purple500: #8719e0;
+  --palette-purple600: #7a0ecc;
+  --palette-purple700: #690cb0;
+  --palette-purple800: #580a94;
+  --palette-purple900: #44056e;
+
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+  --palette-hover: #fafafa;
+  --palette-border: #e8ecf0;
+  --palette-selected: #b3d9ff;
+
+  --palette-chartQual1: #45b29d;
+  --palette-chartQual2: #efc94c;
+  --palette-chartQual3: #e27a3f;
+  --palette-chartQual4: #df5a49;
+  --palette-chartQual5: #5f91b8;
+  --palette-chartQual6: #e2a37f;
+  --palette-chartQual7: #55dbc1;
+  --palette-chartQual8: #efda97;
+  --palette-chartQual9: #df948a;
+}
+
+html[data-theme="light"] {
+  --color-pageBackground: var(--palette-navy100);
+  --color-pageBackgroundModalActive: var(--palette-navy200);
+  --color-pageBackgroundTopLeft: var(--palette-navy100);
+  --color-pageBackgroundBottomRight: var(--palette-blue150);
+  --color-pageBackgroundLineTop: var(--palette-white);
+  --color-pageBackgroundLineMid: var(--palette-navy100);
+  --color-pageBackgroundLineBottom: var(--palette-blue150);
+  --color-pageText: #272630;
+  --color-pageTextLight: var(--palette-navy500);
+  --color-pageTextSubdued: var(--palette-navy300);
+  --color-pageTextDark: var(--palette-navy800);
+  --color-pageTextPositive: var(--palette-purple600);
+  --color-pageTextLink: var(--palette-blue600);
+  --color-pageTextLinkLight: var(--palette-blue300);
+
+  --color-cardBackground: var(--palette-white);
+  --color-cardBorder: var(--palette-purple700);
+  --color-cardShadow: var(--palette-navy700);
+
+  --color-tableBackground: var(--palette-white);
+  --color-tableRowBackgroundAlternate: var(--color-tableBackground);
+  --color-tableRowBackgroundHover: var(--palette-navy50);
+  --color-tableText: var(--color-pageText);
+  --color-tableTextItemAdded: var(--color-tableText);
+  --color-tableTextLight: var(--palette-navy400);
+  --color-tableTextSubdued: var(--palette-navy100);
+  --color-tableTextSelected: var(--palette-navy700);
+  --color-tableTextHover: var(--palette-navy900);
+  --color-tableTextInactive: var(--palette-navy500);
+  --color-tableHeaderText: var(--palette-navy600);
+  --color-tableHeaderBackground: var(--palette-white);
+  --color-tableBorder: var(--palette-navy100);
+  --color-tableBorderSelected: var(--palette-purple500);
+  --color-tableBorderHover: var(--palette-purple400);
+  --color-tableBorderSeparator: var(--palette-navy400);
+  --color-tableRowBackgroundHighlight: var(--palette-blue150);
+  --color-tableRowBackgroundHighlightText: var(--palette-navy700);
+  --color-tableRowHeaderBackground: var(--palette-navy50);
+  --color-tableRowHeaderText: var(--palette-navy800);
+
+  --color-numberPositive: var(--palette-green700);
+  --color-numberNegative: var(--palette-red500);
+  --color-numberNeutral: var(--palette-navy100);
+  --color-budgetNumberNegative: var(--color-numberNegative);
+  --color-budgetNumberZero: var(--color-tableTextSubdued);
+  --color-budgetNumberNeutral: var(--color-tableText);
+  --color-budgetNumberPositive: var(--color-budgetNumberNeutral);
+  --color-templateNumberFunded: var(--color-numberPositive);
+  --color-templateNumberUnderFunded: var(--palette-orange700);
+  --color-toBudgetPositive: var(--color-numberPositive);
+  --color-toBudgetZero: var(--color-numberPositive);
+  --color-toBudgetNegative: var(--color-budgetNumberNegative);
+
+  --color-sidebarBackground: var(--palette-navy900);
+  --color-sidebarItemBackgroundPending: var(--palette-orange200);
+  --color-sidebarItemBackgroundPositive: var(--palette-green500);
+  --color-sidebarItemBackgroundFailed: var(--palette-red300);
+  --color-sidebarItemBackgroundHover: var(--palette-navy800);
+  --color-sidebarItemAccentSelected: var(--palette-purple200);
+  --color-sidebarItemText: var(--palette-navy150);
+  --color-sidebarItemTextUpdated: var(--color-sidebarItemText);
+  --color-sidebarItemTextSelected: var(--palette-purple200);
+  --color-sidebarBudgetName: var(--palette-navy150);
+
+  --color-menuBackground: var(--palette-white);
+  --color-menuItemBackground: var(--palette-navy50);
+  --color-menuItemBackgroundHover: var(--palette-navy100);
+  --color-menuItemText: var(--palette-navy900);
+  --color-menuItemTextHover: var(--color-menuItemText);
+  --color-menuItemTextSelected: var(--palette-purple300);
+  --color-menuItemTextHeader: var(--palette-navy400);
+  --color-menuBorder: var(--palette-navy100);
+  --color-menuBorderHover: var(--palette-purple100);
+  --color-menuKeybindingText: var(--palette-navy400);
+  --color-menuAutoCompleteBackground: var(--palette-navy900);
+  --color-menuAutoCompleteBackgroundHover: var(--palette-navy600);
+  --color-menuAutoCompleteText: var(--palette-white);
+  --color-menuAutoCompleteTextHover: var(--palette-green150);
+  --color-menuAutoCompleteTextHeader: var(--palette-orange150);
+  --color-menuAutoCompleteItemTextHover: var(--color-menuAutoCompleteText);
+  --color-menuAutoCompleteItemText: var(--color-menuAutoCompleteText);
+
+  --color-modalBackground: var(--palette-white);
+  --color-modalBorder: var(--palette-white);
+  --color-mobileHeaderBackground: var(--palette-purple400);
+  --color-mobileHeaderText: var(--palette-navy50);
+  --color-mobileHeaderTextSubdued: var(--palette-gray200);
+  --color-mobileHeaderTextHover: rgba(200, 200, 200, 0.15);
+  --color-mobilePageBackground: var(--palette-navy50);
+  --color-mobileNavBackground: var(--palette-white);
+  --color-mobileNavItem: var(--palette-gray300);
+  --color-mobileNavItemSelected: var(--palette-purple500);
+  --color-mobileAccountShadow: var(--palette-navy300);
+  --color-mobileAccountText: var(--palette-blue800);
+  --color-mobileTransactionSelected: var(--palette-purple500);
+
+  --color-mobileViewTheme: var(--color-mobileHeaderBackground);
+  --color-mobileConfigServerViewTheme: var(--palette-purple500);
+
+  --color-markdownNormal: var(--palette-purple150);
+  --color-markdownDark: var(--palette-purple400);
+  --color-markdownLight: var(--palette-purple100);
+
+  --color-buttonMenuText: var(--palette-navy100);
+  --color-buttonMenuTextHover: var(--palette-navy50);
+  --color-buttonMenuBackground: transparent;
+  --color-buttonMenuBackgroundHover: rgba(200, 200, 200, 0.25);
+  --color-buttonMenuBorder: var(--palette-navy500);
+  --color-buttonMenuSelectedText: var(--palette-green800);
+  --color-buttonMenuSelectedTextHover: var(--palette-orange800);
+  --color-buttonMenuSelectedBackground: var(--palette-orange200);
+  --color-buttonMenuSelectedBackgroundHover: var(--palette-orange300);
+  --color-buttonMenuSelectedBorder: var(--color-buttonMenuSelectedBackground);
+
+  --color-buttonPrimaryText: var(--palette-white);
+  --color-buttonPrimaryTextHover: var(--color-buttonPrimaryText);
+  --color-buttonPrimaryBackground: var(--palette-purple500);
+  --color-buttonPrimaryBackgroundHover: var(--palette-purple300);
+  --color-buttonPrimaryBorder: var(--color-buttonPrimaryBackground);
+  --color-buttonPrimaryShadow: rgba(0, 0, 0, 0.3);
+  --color-buttonPrimaryDisabledText: var(--palette-white);
+  --color-buttonPrimaryDisabledBackground: var(--palette-navy300);
+  --color-buttonPrimaryDisabledBorder: var(
+    --color-buttonPrimaryDisabledBackground
+  );
+
+  --color-buttonNormalText: var(--palette-navy900);
+  --color-buttonNormalTextHover: var(--color-buttonNormalText);
+  --color-buttonNormalBackground: var(--palette-white);
+  --color-buttonNormalBackgroundHover: var(--color-buttonNormalBackground);
+  --color-buttonNormalBorder: var(--palette-navy150);
+  --color-buttonNormalShadow: rgba(0, 0, 0, 0.2);
+  --color-buttonNormalSelectedText: var(--palette-white);
+  --color-buttonNormalSelectedBackground: var(--palette-blue600);
+  --color-buttonNormalDisabledText: var(--palette-navy300);
+  --color-buttonNormalDisabledBackground: var(--color-buttonNormalBackground);
+  --color-buttonNormalDisabledBorder: var(--color-buttonNormalBorder);
+
+  --color-calendarText: var(--palette-navy50);
+  --color-calendarBackground: var(--palette-navy900);
+  --color-calendarItemText: var(--palette-navy150);
+  --color-calendarItemBackground: var(--palette-navy800);
+  --color-calendarSelectedBackground: var(--palette-navy500);
+
+  --color-buttonBareText: var(--color-pageText);
+  --color-buttonBareTextHover: var(--color-pageText);
+  --color-buttonBareDisabledText: var(--color-pageTextSubdued);
+  --color-buttonBareBackground: transparent;
+  --color-buttonBareDisabledBackground: var(--color-buttonBareBackground);
+  --color-buttonBareBackgroundHover: rgba(100, 100, 100, 0.15);
+  --color-buttonBareBackgroundActive: rgba(100, 100, 100, 0.25);
+
+  --color-noticeBackground: var(--palette-green150);
+  --color-noticeBackgroundLight: var(--palette-green100);
+  --color-noticeBackgroundDark: var(--palette-green500);
+  --color-noticeText: var(--palette-green700);
+  --color-noticeTextLight: var(--palette-green500);
+  --color-noticeTextDark: var(--palette-green900);
+  --color-noticeTextMenu: var(--palette-green200);
+  --color-noticeBorder: var(--palette-green500);
+  --color-warningBackground: var(--palette-orange200);
+  --color-warningText: var(--palette-orange700);
+  --color-warningTextLight: var(--palette-orange500);
+  --color-warningTextDark: var(--palette-orange900);
+  --color-warningBorder: var(--palette-orange500);
+  --color-errorBackground: var(--palette-red100);
+  --color-errorText: var(--palette-red500);
+  --color-errorTextDark: var(--palette-red700);
+  --color-errorTextDarker: var(--palette-red900);
+  --color-errorTextMenu: var(--palette-red200);
+  --color-errorBorder: var(--palette-red500);
+  --color-upcomingBackground: var(--palette-purple100);
+  --color-upcomingText: var(--palette-purple700);
+  --color-upcomingBorder: var(--palette-purple500);
+
+  --color-formLabelText: var(--palette-blue600);
+  --color-formLabelBackground: var(--palette-blue200);
+  --color-formInputBackground: var(--palette-navy50);
+  --color-formInputBackgroundSelected: var(--palette-white);
+  --color-formInputBackgroundSelection: var(--palette-purple500);
+  --color-formInputBorder: var(--palette-navy150);
+  --color-formInputTextReadOnlySelection: var(--palette-navy50);
+  --color-formInputBorderSelected: var(--palette-purple500);
+  --color-formInputText: var(--palette-navy900);
+  --color-formInputTextSelected: var(--palette-navy50);
+  --color-formInputTextPlaceholder: var(--palette-navy300);
+  --color-formInputTextPlaceholderSelected: var(--palette-navy200);
+  --color-formInputTextSelection: var(--palette-navy100);
+  --color-formInputShadowSelected: var(--palette-purple300);
+  --color-formInputTextHighlight: var(--palette-purple200);
+  --color-checkboxText: var(--color-tableBackground);
+  --color-checkboxBackgroundSelected: var(--palette-blue500);
+  --color-checkboxBorderSelected: var(--palette-blue500);
+  --color-checkboxShadowSelected: var(--palette-blue300);
+  --color-checkboxToggleBackground: var(--palette-gray400);
+  --color-checkboxToggleBackgroundSelected: var(--palette-purple600);
+  --color-checkboxToggleDisabled: var(--palette-gray200);
+
+  --color-pillBackground: var(--palette-navy150);
+  --color-pillBackgroundLight: var(--palette-navy50);
+  --color-pillText: var(--palette-navy800);
+  --color-pillTextHighlighted: var(--palette-purple600);
+  --color-pillBorder: var(--palette-navy150);
+  --color-pillBorderDark: var(--palette-navy300);
+  --color-pillBackgroundSelected: var(--palette-blue150);
+  --color-pillTextSelected: var(--palette-blue900);
+  --color-pillBorderSelected: var(--palette-purple500);
+  --color-pillTextSubdued: var(--palette-navy200);
+
+  --color-reportsRed: var(--palette-red300);
+  --color-reportsBlue: var(--palette-blue400);
+  --color-reportsGreen: var(--palette-green400);
+  --color-reportsGray: var(--palette-gray400);
+  --color-reportsLabel: var(--palette-navy900);
+  --color-reportsInnerLabel: var(--palette-navy800);
+  --color-reportsNumberPositive: var(--color-numberPositive);
+  --color-reportsNumberNegative: var(--color-numberNegative);
+  --color-reportsNumberNeutral: var(--color-numberNeutral);
+  --color-reportsChartFill: var(--color-reportsNumberPositive);
+
+  --color-noteTagBackground: var(--palette-purple125);
+  --color-noteTagBackgroundHover: var(--palette-purple150);
+  --color-noteTagDefault: var(--palette-purple125);
+  --color-noteTagText: var(--palette-black);
+
+  --color-budgetCurrentMonth: var(--color-tableBackground);
+  --color-budgetOtherMonth: var(--palette-gray50);
+  --color-budgetHeaderCurrentMonth: var(--color-budgetOtherMonth);
+  --color-budgetHeaderOtherMonth: var(--palette-gray80);
+
+  --color-floatingActionBarBackground: var(--palette-purple400);
+  --color-floatingActionBarBorder: var(--color-floatingActionBarBackground);
+  --color-floatingActionBarText: var(--palette-navy50);
+
+  --color-tooltipText: var(--palette-navy900);
+  --color-tooltipBackground: var(--palette-white);
+  --color-tooltipBorder: var(--palette-navy150);
+
+  --color-calendarCellBackground: var(--palette-navy100);
+
+  --color-overlayBackground: rgba(0, 0, 0, 0.3);
+
+  --color-chartQual1: var(--palette-chartQual1);
+  --color-chartQual2: var(--palette-chartQual2);
+  --color-chartQual3: var(--palette-chartQual3);
+  --color-chartQual4: var(--palette-chartQual4);
+  --color-chartQual5: var(--palette-chartQual5);
+  --color-chartQual6: var(--palette-chartQual6);
+  --color-chartQual7: var(--palette-chartQual7);
+  --color-chartQual8: var(--palette-chartQual8);
+  --color-chartQual9: var(--palette-chartQual9);
+}
+
+html[data-theme="dark"] {
+  --color-pageBackground: var(--palette-gray900);
+  --color-pageBackgroundModalActive: var(--palette-gray800);
+  --color-pageBackgroundTopLeft: var(--palette-navy800);
+  --color-pageBackgroundBottomRight: var(--palette-gray700);
+  --color-pageBackgroundLineTop: var(--palette-purple400);
+  --color-pageBackgroundLineMid: var(--palette-navy900);
+  --color-pageBackgroundLineBottom: var(--palette-navy150);
+  --color-pageText: var(--palette-navy150);
+  --color-pageTextLight: var(--palette-navy300);
+  --color-pageTextSubdued: var(--palette-navy500);
+  --color-pageTextDark: var(--palette-navy100);
+  --color-pageTextPositive: var(--palette-purple200);
+  --color-pageTextLink: var(--palette-purple400);
+  --color-pageTextLinkLight: var(--palette-purple200);
+
+  --color-cardBackground: var(--palette-gray800);
+  --color-cardBorder: var(--palette-purple400);
+  --color-cardShadow: var(--palette-navy700);
+
+  --color-tableBackground: var(--palette-navy800);
+  --color-tableRowBackgroundAlternate: var(--color-tableBackground);
+  --color-tableRowBackgroundHover: var(--palette-navy700);
+  --color-tableText: var(--palette-navy150);
+  --color-tableTextItemAdded: var(--color-tableText);
+  --color-tableTextLight: var(--color-tableText);
+  --color-tableTextSubdued: var(--palette-navy500);
+  --color-tableTextSelected: var(--palette-navy150);
+  --color-tableTextHover: var(--palette-navy400);
+  --color-tableTextInactive: var(--palette-navy500);
+  --color-tableHeaderText: var(--palette-navy300);
+  --color-tableHeaderBackground: var(--palette-navy700);
+  --color-tableBorder: var(--palette-navy600);
+  --color-tableBorderSelected: var(--palette-purple400);
+  --color-tableBorderHover: var(--palette-purple300);
+  --color-tableBorderSeparator: var(--palette-navy400);
+  --color-tableRowBackgroundHighlight: var(--palette-purple800);
+  --color-tableRowBackgroundHighlightText: var(--palette-navy150);
+  --color-tableRowHeaderBackground: var(--palette-navy700);
+  --color-tableRowHeaderText: var(--palette-navy150);
+
+  --color-numberPositive: var(--palette-green300);
+  --color-numberNegative: var(--palette-red200);
+  --color-numberNeutral: var(--palette-navy500);
+  --color-budgetNumberNegative: var(--color-numberNegative);
+  --color-budgetNumberZero: var(--color-tableTextSubdued);
+  --color-budgetNumberNeutral: var(--color-tableText);
+  --color-budgetNumberPositive: var(--color-budgetNumberNeutral);
+  --color-templateNumberFunded: var(--color-numberPositive);
+  --color-templateNumberUnderFunded: var(--palette-orange300);
+  --color-toBudgetPositive: var(--color-numberPositive);
+  --color-toBudgetZero: var(--color-numberPositive);
+  --color-toBudgetNegative: var(--color-budgetNumberNegative);
+
+  --color-sidebarBackground: var(--palette-navy900);
+  --color-sidebarItemBackgroundPending: var(--palette-orange200);
+  --color-sidebarItemBackgroundPositive: var(--palette-green500);
+  --color-sidebarItemBackgroundFailed: var(--palette-red300);
+  --color-sidebarItemAccentSelected: var(--palette-purple200);
+  --color-sidebarItemBackgroundHover: var(--palette-navy700);
+  --color-sidebarItemText: var(--palette-navy150);
+  --color-sidebarItemTextUpdated: var(--color-sidebarItemText);
+  --color-sidebarItemTextSelected: var(--palette-purple200);
+  --color-sidebarBudgetName: var(--palette-navy300);
+
+  --color-menuBackground: var(--palette-navy800);
+  --color-menuItemBackground: var(--palette-navy800);
+  --color-menuItemBackgroundHover: var(--palette-navy500);
+  --color-menuItemText: var(--palette-navy100);
+  --color-menuItemTextHover: var(--palette-navy50);
+  --color-menuItemTextSelected: var(--palette-purple400);
+  --color-menuItemTextHeader: var(--palette-purple200);
+  --color-menuBorder: var(--palette-navy900);
+  --color-menuBorderHover: var(--palette-purple400);
+  --color-menuKeybindingText: var(--palette-purple200);
+  --color-menuAutoCompleteBackground: var(--palette-navy900);
+  --color-menuAutoCompleteBackgroundHover: var(--palette-navy600);
+  --color-menuAutoCompleteText: var(--palette-navy200);
+  --color-menuAutoCompleteTextHeader: var(--palette-purple200);
+  --color-menuAutoCompleteItemText: var(--color-menuItemText);
+
+  --color-modalBackground: var(--palette-gray800);
+  --color-modalBorder: var(--palette-navy600);
+  --color-mobileHeaderBackground: var(--palette-purple800);
+  --color-mobileHeaderText: var(--palette-navy150);
+  --color-mobileHeaderTextSubdued: var(--palette-gray200);
+  --color-mobileHeaderTextHover: rgba(200, 200, 200, 0.15);
+  --color-mobilePageBackground: var(--palette-navy700);
+  --color-mobileNavBackground: var(--palette-navy800);
+  --color-mobileNavItem: var(--palette-navy150);
+  --color-mobileNavItemSelected: var(--palette-purple400);
+  --color-mobileAccountShadow: var(--color-cardShadow);
+  --color-mobileAccountText: var(--palette-blue800);
+  --color-mobileTransactionSelected: var(--palette-purple400);
+
+  --color-mobileViewTheme: var(--color-mobileHeaderBackground);
+  --color-mobileConfigServerViewTheme: var(--palette-purple500);
+
+  --color-markdownNormal: var(--palette-purple700);
+  --color-markdownDark: var(--palette-purple500);
+  --color-markdownLight: var(--palette-purple800);
+
+  --color-buttonMenuText: var(--palette-navy200);
+  --color-buttonMenuTextHover: var(--color-buttonMenuText);
+  --color-buttonMenuBackground: transparent;
+  --color-buttonMenuBackgroundHover: rgba(200, 200, 200, 0.25);
+  --color-buttonMenuBorder: var(--palette-navy500);
+  --color-buttonMenuSelectedText: var(--palette-green800);
+  --color-buttonMenuSelectedTextHover: var(--palette-orange800);
+  --color-buttonMenuSelectedBackground: var(--palette-orange200);
+  --color-buttonMenuSelectedBackgroundHover: var(--palette-orange300);
+  --color-buttonMenuSelectedBorder: var(--color-buttonMenuSelectedBackground);
+
+  --color-buttonPrimaryText: var(--palette-white);
+  --color-buttonPrimaryTextHover: var(--color-buttonPrimaryText);
+  --color-buttonPrimaryBackground: var(--palette-purple400);
+  --color-buttonPrimaryBackgroundHover: var(--palette-purple600);
+  --color-buttonPrimaryBorder: var(--color-buttonPrimaryBackground);
+  --color-buttonPrimaryShadow: rgba(0, 0, 0, 0.6);
+  --color-buttonPrimaryDisabledText: var(--palette-navy700);
+  --color-buttonPrimaryDisabledBackground: var(--palette-navy400);
+  --color-buttonPrimaryDisabledBorder: var(
+    --color-buttonPrimaryDisabledBackground
+  );
+
+  --color-buttonNormalText: var(--palette-navy150);
+  --color-buttonNormalTextHover: var(--palette-navy150);
+  --color-buttonNormalBackground: var(--palette-navy800);
+  --color-buttonNormalBackgroundHover: var(--palette-navy600);
+  --color-buttonNormalBorder: var(--palette-navy300);
+  --color-buttonNormalShadow: rgba(0, 0, 0, 0.4);
+  --color-buttonNormalSelectedText: var(--palette-white);
+  --color-buttonNormalSelectedBackground: var(--palette-purple600);
+  --color-buttonNormalDisabledText: var(--palette-navy500);
+  --color-buttonNormalDisabledBackground: var(--palette-navy800);
+  --color-buttonNormalDisabledBorder: var(--palette-navy500);
+
+  --color-calendarText: var(--palette-navy50);
+  --color-calendarBackground: var(--palette-navy900);
+  --color-calendarItemText: var(--palette-navy150);
+  --color-calendarItemBackground: var(--palette-navy800);
+  --color-calendarSelectedBackground: var(
+    --color-buttonNormalSelectedBackground
+  );
+
+  --color-buttonBareText: var(--color-pageText);
+  --color-buttonBareTextHover: var(--color-pageText);
+  --color-buttonBareDisabledText: var(--color-pageTextSubdued);
+  --color-buttonBareBackground: transparent;
+  --color-buttonBareDisabledBackground: var(--color-buttonBareBackground);
+  --color-buttonBareBackgroundHover: rgba(200, 200, 200, 0.3);
+  --color-buttonBareBackgroundActive: rgba(200, 200, 200, 0.5);
+
+  --color-noticeBackground: var(--palette-green800);
+  --color-noticeBackgroundLight: var(--palette-green900);
+  --color-noticeBackgroundDark: var(--palette-green500);
+  --color-noticeText: var(--palette-green300);
+  --color-noticeTextLight: var(--palette-green500);
+  --color-noticeTextDark: var(--palette-green150);
+  --color-noticeTextMenu: var(--palette-green500);
+  --color-noticeBorder: var(--palette-green800);
+  --color-warningBackground: var(--palette-orange800);
+  --color-warningText: var(--palette-orange300);
+  --color-warningTextLight: var(--palette-orange500);
+  --color-warningTextDark: var(--palette-orange100);
+  --color-warningBorder: var(--palette-orange500);
+  --color-errorBackground: var(--palette-red800);
+  --color-errorText: var(--palette-red200);
+  --color-errorTextDark: var(--palette-red150);
+  --color-errorTextDarker: var(--color-errorTextDark);
+  --color-errorTextMenu: var(--palette-red200);
+  --color-errorBorder: var(--palette-red500);
+  --color-upcomingBackground: var(--palette-purple700);
+  --color-upcomingText: var(--palette-purple100);
+  --color-upcomingBorder: var(--color-tableBorder);
+
+  --color-formLabelText: var(--palette-purple150);
+  --color-formLabelBackground: var(--palette-blue900);
+  --color-formInputBackground: var(--palette-navy800);
+  --color-formInputBackgroundSelected: var(--palette-navy700);
+  --color-formInputBackgroundSelection: var(--palette-purple400);
+  --color-formInputBorder: var(--palette-navy600);
+  --color-formInputTextReadOnlySelection: var(--palette-navy800);
+  --color-formInputBorderSelected: var(--palette-purple400);
+  --color-formInputText: var(--palette-navy150);
+  --color-formInputTextSelected: var(--palette-black);
+  --color-formInputTextPlaceholder: var(--palette-navy150);
+  --color-formInputTextPlaceholderSelected: var(--palette-navy100);
+  --color-formInputTextSelection: var(--palette-navy800);
+  --color-formInputShadowSelected: var(--palette-purple200);
+  --color-formInputTextHighlight: var(--palette-purple400);
+  --color-checkboxText: var(--color-tableText);
+  --color-checkboxBackgroundSelected: var(--palette-purple300);
+  --color-checkboxBorderSelected: var(--palette-purple300);
+  --color-checkboxShadowSelected: var(--palette-purple500);
+  --color-checkboxToggleBackground: var(--palette-gray700);
+  --color-checkboxToggleBackgroundSelected: var(--palette-purple300);
+  --color-checkboxToggleDisabled: var(--palette-gray400);
+
+  --color-pillBackground: var(--palette-navy800);
+  --color-pillBackgroundLight: var(--palette-navy900);
+  --color-pillText: var(--palette-navy200);
+  --color-pillTextHighlighted: var(--palette-purple200);
+  --color-pillBorder: var(--palette-navy700);
+  --color-pillBorderDark: var(--color-pillBorder);
+  --color-pillBackgroundSelected: var(--palette-purple600);
+  --color-pillTextSelected: var(--palette-navy150);
+  --color-pillBorderSelected: var(--palette-purple400);
+  --color-pillTextSubdued: var(--palette-navy500);
+
+  --color-reportsRed: var(--palette-red300);
+  --color-reportsBlue: var(--palette-blue400);
+  --color-reportsGreen: var(--palette-green400);
+  --color-reportsGray: var(--palette-gray400);
+  --color-reportsLabel: var(--color-pageText);
+  --color-reportsInnerLabel: var(--palette-navy800);
+  --color-reportsNumberPositive: var(--color-numberPositive);
+  --color-reportsNumberNegative: var(--color-numberNegative);
+  --color-reportsNumberNeutral: var(--color-numberNeutral);
+  --color-reportsChartFill: var(--color-reportsNumberPositive);
+
+  --color-noteTagBackground: var(--palette-purple700);
+  --color-noteTagBackgroundHover: var(--palette-purple500);
+  --color-noteTagDefault: var(--palette-purple700);
+  --color-noteTagText: var(--palette-purple100);
+
+  --color-budgetOtherMonth: var(--palette-navy900);
+  --color-budgetCurrentMonth: var(--color-tableBackground);
+  --color-budgetHeaderOtherMonth: var(--palette-navy800);
+  --color-budgetHeaderCurrentMonth: var(--color-tableHeaderBackground);
+
+  --color-floatingActionBarBackground: var(--palette-purple800);
+  --color-floatingActionBarBorder: var(--color-floatingActionBarBackground);
+  --color-floatingActionBarText: var(--palette-navy150);
+
+  --color-tooltipText: var(--palette-navy100);
+  --color-tooltipBackground: var(--palette-navy800);
+  --color-tooltipBorder: var(--palette-navy700);
+
+  --color-calendarCellBackground: var(--palette-navy900);
+
+  --color-overlayBackground: rgba(0, 0, 0, 0.3);
+
+  --color-chartQual1: var(--palette-chartQual1);
+  --color-chartQual2: var(--palette-chartQual2);
+  --color-chartQual3: var(--palette-chartQual3);
+  --color-chartQual4: var(--palette-chartQual4);
+  --color-chartQual5: var(--palette-chartQual5);
+  --color-chartQual6: var(--palette-chartQual6);
+  --color-chartQual7: var(--palette-chartQual7);
+  --color-chartQual8: var(--palette-chartQual8);
+  --color-chartQual9: var(--palette-chartQual9);
+}
+
+html[data-theme="midnight"] {
+  --color-pageBackground: var(--palette-gray600);
+  --color-pageBackgroundModalActive: var(--palette-gray700);
+  --color-pageBackgroundTopLeft: var(--palette-gray800);
+  --color-pageBackgroundBottomRight: var(--palette-gray700);
+  --color-pageBackgroundLineTop: var(--palette-purple300);
+  --color-pageBackgroundLineMid: var(--palette-gray900);
+  --color-pageBackgroundLineBottom: var(--palette-gray150);
+  --color-pageText: var(--palette-gray100);
+  --color-pageTextLight: var(--palette-gray200);
+  --color-pageTextSubdued: var(--palette-gray400);
+  --color-pageTextDark: var(--palette-gray100);
+  --color-pageTextPositive: var(--palette-purple200);
+  --color-pageTextLink: var(--palette-purple300);
+  --color-pageTextLinkLight: var(--palette-purple300);
+
+  --color-cardBackground: var(--palette-gray800);
+  --color-cardBorder: var(--palette-purple300);
+  --color-cardShadow: var(--palette-gray900);
+
+  --color-tableBackground: var(--palette-gray800);
+  --color-tableRowBackgroundAlternate: var(--color-tableBackground);
+  --color-tableRowBackgroundHover: var(--palette-gray500);
+  --color-tableText: var(--palette-gray150);
+  --color-tableTextItemAdded: var(--color-tableText);
+  --color-tableTextLight: var(--color-tableText);
+  --color-tableTextSubdued: var(--palette-gray500);
+  --color-tableTextSelected: var(--palette-gray800);
+  --color-tableTextHover: var(--palette-gray400);
+  --color-tableTextInactive: var(--palette-gray400);
+  --color-tableHeaderText: var(--palette-gray200);
+  --color-tableHeaderBackground: var(--palette-gray900);
+  --color-tableBorder: var(--palette-gray600);
+  --color-tableBorderSelected: var(--palette-purple400);
+  --color-tableBorderHover: var(--palette-purple300);
+  --color-tableBorderSeparator: var(--palette-gray400);
+  --color-tableRowBackgroundHighlight: var(--palette-purple150);
+  --color-tableRowBackgroundHighlightText: var(--palette-gray800);
+  --color-tableRowHeaderBackground: var(--palette-gray700);
+  --color-tableRowHeaderText: var(--palette-gray150);
+
+  --color-numberPositive: var(--palette-green300);
+  --color-numberNegative: var(--palette-red200);
+  --color-numberNeutral: var(--palette-gray500);
+  --color-budgetNumberNegative: var(--color-numberNegative);
+  --color-budgetNumberZero: var(--color-tableTextSubdued);
+  --color-budgetNumberNeutral: var(--color-tableText);
+  --color-budgetNumberPositive: var(--color-budgetNumberNeutral);
+  --color-templateNumberFunded: var(--color-numberPositive);
+  --color-templateNumberUnderFunded: var(--palette-orange200);
+  --color-toBudgetPositive: var(--color-numberPositive);
+  --color-toBudgetZero: var(--color-numberPositive);
+  --color-toBudgetNegative: var(--color-budgetNumberNegative);
+
+  --color-sidebarBackground: var(--palette-gray900);
+  --color-sidebarItemBackgroundPending: var(--palette-orange200);
+  --color-sidebarItemBackgroundPositive: var(--palette-green400);
+  --color-sidebarItemBackgroundFailed: var(--palette-red300);
+  --color-sidebarItemAccentSelected: var(--palette-purple200);
+  --color-sidebarItemBackgroundHover: var(--palette-gray700);
+  --color-sidebarItemText: var(--palette-gray100);
+  --color-sidebarItemTextUpdated: var(--color-sidebarItemText);
+  --color-sidebarItemTextSelected: var(--palette-purple200);
+  --color-sidebarBudgetName: var(--palette-gray300);
+
+  --color-menuBackground: var(--palette-gray700);
+  --color-menuItemBackground: var(--palette-gray200);
+  --color-menuItemBackgroundHover: var(--palette-gray500);
+  --color-menuItemText: var(--palette-gray100);
+  --color-menuItemTextHover: var(--palette-gray50);
+  --color-menuItemTextSelected: var(--palette-purple400);
+  --color-menuItemTextHeader: var(--palette-purple200);
+  --color-menuBorder: var(--palette-gray800);
+  --color-menuBorderHover: var(--palette-purple300);
+  --color-menuKeybindingText: var(--palette-purple200);
+  --color-menuAutoCompleteBackground: var(--palette-gray600);
+  --color-menuAutoCompleteBackgroundHover: var(--palette-gray500);
+  --color-menuAutoCompleteText: var(--palette-gray100);
+  --color-menuAutoCompleteTextHover: var(--palette-green400);
+  --color-menuAutoCompleteTextHeader: var(--palette-purple200);
+  --color-menuAutoCompleteItemTextHover: var(--palette-gray50);
+  --color-menuAutoCompleteItemText: var(--color-menuItemText);
+  --color-modalBackground: var(--palette-gray700);
+  --color-modalBorder: var(--palette-gray200);
+  --color-mobileHeaderBackground: var(--palette-gray900);
+  --color-mobileHeaderText: var(--palette-purple200);
+  --color-mobileHeaderTextSubdued: var(--palette-gray200);
+  --color-mobileHeaderTextHover: rgba(200, 200, 200, 0.15);
+  --color-mobilePageBackground: var(--palette-gray900);
+  --color-mobileNavBackground: var(--palette-gray600);
+  --color-mobileNavItem: var(--palette-gray150);
+  --color-mobileNavItemSelected: var(--palette-purple200);
+  --color-mobileAccountShadow: var(--color-cardShadow);
+  --color-mobileAccountText: var(--palette-blue800);
+  --color-mobileTransactionSelected: var(--palette-purple300);
+
+  --color-mobileViewTheme: var(--color-mobileHeaderBackground);
+  --color-mobileConfigServerViewTheme: var(--palette-purple500);
+
+  --color-markdownNormal: var(--palette-purple700);
+  --color-markdownDark: var(--palette-purple500);
+  --color-markdownLight: var(--palette-purple800);
+
+  --color-buttonMenuText: var(--palette-gray200);
+  --color-buttonMenuTextHover: var(--color-buttonMenuText);
+  --color-buttonMenuBackground: var(--palette-gray700);
+  --color-buttonMenuBackgroundHover: rgba(200, 200, 200, 0.25);
+  --color-buttonMenuBorder: var(--palette-gray500);
+  --color-buttonMenuSelectedText: var(--palette-green800);
+  --color-buttonMenuSelectedTextHover: var(--palette-orange800);
+  --color-buttonMenuSelectedBackground: var(--palette-orange200);
+  --color-buttonMenuSelectedBackgroundHover: var(--palette-gray300);
+  --color-buttonMenuSelectedBorder: var(--color-buttonMenuSelectedBackground);
+
+  --color-buttonPrimaryText: var(--palette-white);
+  --color-buttonPrimaryTextHover: var(--color-buttonPrimaryText);
+  --color-buttonPrimaryBackground: var(--palette-purple300);
+  --color-buttonPrimaryBackgroundHover: var(--color-buttonPrimaryBackground);
+  --color-buttonPrimaryBorder: var(--color-buttonPrimaryBackground);
+  --color-buttonPrimaryShadow: rgba(0, 0, 0, 0.6);
+  --color-buttonPrimaryDisabledText: var(--palette-gray400);
+  --color-buttonPrimaryDisabledBackground: var(--palette-gray700);
+  --color-buttonPrimaryDisabledBorder: var(
+    --color-buttonPrimaryDisabledBackground
+  );
+
+  --color-buttonNormalText: var(--palette-gray150);
+  --color-buttonNormalTextHover: var(--palette-gray150);
+  --color-buttonNormalBackground: var(--palette-gray600);
+  --color-buttonNormalBackgroundHover: var(--palette-gray400);
+  --color-buttonNormalBorder: var(--palette-gray300);
+  --color-buttonNormalShadow: rgba(0, 0, 0, 0.4);
+  --color-buttonNormalSelectedText: var(--palette-white);
+  --color-buttonNormalSelectedBackground: var(--palette-purple500);
+  --color-buttonNormalDisabledText: var(--palette-gray400);
+  --color-buttonNormalDisabledBackground: var(--palette-gray700);
+  --color-buttonNormalDisabledBorder: var(--palette-gray500);
+
+  --color-calendarText: var(--palette-gray50);
+  --color-calendarBackground: var(--palette-gray700);
+  --color-calendarItemText: var(--palette-gray150);
+  --color-calendarItemBackground: var(--palette-gray500);
+  --color-calendarSelectedBackground: var(
+    --color-buttonNormalSelectedBackground
+  );
+
+  --color-buttonBareText: var(--color-pageText);
+  --color-buttonBareTextHover: var(--color-pageText);
+  --color-buttonBareDisabledText: var(--color-pageTextSubdued);
+  --color-buttonBareBackground: transparent;
+  --color-buttonBareDisabledBackground: var(--color-buttonBareBackground);
+  --color-buttonBareBackgroundHover: rgba(200, 200, 200, 0.3);
+  --color-buttonBareBackgroundActive: rgba(200, 200, 200, 0.5);
+
+  --color-noticeBackground: var(--palette-green600);
+  --color-noticeBackgroundLight: var(--palette-green900);
+  --color-noticeBackgroundDark: var(--palette-green400);
+  --color-noticeText: var(--palette-green300);
+  --color-noticeTextLight: var(--palette-green400);
+  --color-noticeTextDark: var(--palette-green150);
+  --color-noticeTextMenu: var(--palette-green400);
+  --color-noticeTextMenuHover: var(--palette-green700);
+  --color-noticeBorder: var(--palette-green800);
+  --color-warningBackground: var(--palette-orange800);
+  --color-warningText: var(--palette-orange200);
+  --color-warningTextLight: var(--palette-orange500);
+  --color-warningTextDark: var(--palette-orange100);
+  --color-warningBorder: var(--palette-orange500);
+  --color-errorBackground: var(--palette-red800);
+  --color-errorText: var(--palette-red200);
+  --color-errorTextDark: var(--palette-red150);
+  --color-errorTextDarker: var(--color-errorTextDark);
+  --color-errorTextMenu: var(--palette-red200);
+  --color-errorBorder: var(--palette-red500);
+  --color-upcomingBackground: var(--palette-purple800);
+  --color-upcomingText: var(--palette-purple200);
+  --color-upcomingBorder: var(--color-tableBorder);
+
+  --color-formLabelText: var(--palette-purple150);
+  --color-formLabelBackground: var(--palette-blue900);
+  --color-formInputBackground: var(--palette-gray800);
+  --color-formInputBackgroundSelected: var(--palette-gray700);
+  --color-formInputBackgroundSelection: var(--palette-purple400);
+  --color-formInputBorder: var(--palette-gray600);
+  --color-formInputTextReadOnlySelection: var(--palette-gray800);
+  --color-formInputBorderSelected: var(--palette-purple300);
+  --color-formInputText: var(--palette-gray150);
+  --color-formInputTextSelected: var(--palette-black);
+  --color-formInputTextPlaceholder: var(--palette-gray150);
+  --color-formInputTextPlaceholderSelected: var(--palette-gray100);
+  --color-formInputTextSelection: var(--palette-gray800);
+  --color-formInputShadowSelected: var(--palette-purple400);
+  --color-formInputTextHighlight: var(--palette-purple200);
+  --color-checkboxText: var(--color-tableText);
+  --color-checkboxBackgroundSelected: var(--palette-purple300);
+  --color-checkboxBorderSelected: var(--palette-purple300);
+  --color-checkboxShadowSelected: var(--palette-purple500);
+  --color-checkboxToggleBackground: var(--palette-gray400);
+  --color-checkboxToggleBackgroundSelected: var(--palette-purple300);
+  --color-checkboxToggleDisabled: var(--palette-gray700);
+
+  --color-pillBackground: var(--palette-gray500);
+  --color-pillBackgroundLight: var(--palette-gray900);
+  --color-pillText: var(--palette-gray200);
+  --color-pillTextHighlighted: var(--palette-purple200);
+  --color-pillBorder: var(--palette-gray500);
+  --color-pillBorderDark: var(--color-pillBorder);
+  --color-pillBackgroundSelected: var(--palette-purple600);
+  --color-pillTextSelected: var(--palette-gray150);
+  --color-pillBorderSelected: var(--palette-purple300);
+  --color-pillTextSubdued: var(--palette-gray500);
+
+  --color-reportsRed: var(--palette-red300);
+  --color-reportsBlue: var(--palette-blue400);
+  --color-reportsGreen: var(--palette-green400);
+  --color-reportsGray: var(--palette-gray400);
+  --color-reportsLabel: var(--color-pageText);
+  --color-reportsInnerLabel: var(--palette-navy800);
+  --color-reportsNumberPositive: var(--color-numberPositive);
+  --color-reportsNumberNegative: var(--color-numberNegative);
+  --color-reportsNumberNeutral: var(--color-numberNeutral);
+  --color-reportsChartFill: var(--color-reportsNumberPositive);
+
+  --color-noteTagBackground: var(--palette-purple800);
+  --color-noteTagBackgroundHover: var(--palette-purple600);
+  --color-noteTagDefault: var(--palette-purple700);
+  --color-noteTagText: var(--palette-purple100);
+
+  --color-budgetOtherMonth: var(--palette-gray700);
+  --color-budgetCurrentMonth: var(--color-tableBackground);
+  --color-budgetHeaderOtherMonth: var(--palette-gray800);
+  --color-budgetHeaderCurrentMonth: var(--color-tableHeaderBackground);
+
+  --color-floatingActionBarBackground: var(--palette-gray900);
+  --color-floatingActionBarBorder: var(--palette-purple300);
+  --color-floatingActionBarText: var(--palette-purple200);
+
+  --color-tooltipText: var(--palette-gray100);
+  --color-tooltipBackground: var(--palette-gray800);
+  --color-tooltipBorder: var(--palette-gray600);
+
+  --color-calendarCellBackground: var(--palette-navy900);
+
+  --color-overlayBackground: rgba(0, 0, 0, 0.3);
+
+  --color-chartQual1: var(--palette-chartQual1);
+  --color-chartQual2: var(--palette-chartQual2);
+  --color-chartQual3: var(--palette-chartQual3);
+  --color-chartQual4: var(--palette-chartQual4);
+  --color-chartQual5: var(--palette-chartQual5);
+  --color-chartQual6: var(--palette-chartQual6);
+  --color-chartQual7: var(--palette-chartQual7);
+  --color-chartQual8: var(--palette-chartQual8);
+  --color-chartQual9: var(--palette-chartQual9);
+}
+
+/* Prototype chrome + sidenav styles. All colors come from Actual's theme
+   variables so every theme works unmodified. */
+* { box-sizing: border-box; }
+body {
+  display: flex; margin: 0; height: 100vh; overflow: hidden; font-size: 13px;
+  font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+:focus-visible { outline: 2px solid #2b8fed; outline-offset: -2px; }
+
+.sidebar {
+  width: 240px; min-width: 200px; flex-shrink: 0; display: flex; flex-direction: column;
+  background: var(--color-sidebarBackground); color: var(--color-sidebarItemText);
+}
+.budget-name {
+  padding-top: 35px; margin: 0 8px 23px 20px; height: 65px; display: flex;
+  align-items: center; font-size: 16px; font-weight: 500; flex-shrink: 0;
+}
+.nav { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-sidebarItemBackgroundHover) transparent; }
+.footer {
+  display: flex; justify-content: space-between; padding: 10px 15px; flex-shrink: 0;
+  color: var(--color-sidebarBudgetName); border-top: 1px solid var(--color-sidebarItemBackgroundHover);
+}
+
+.row {
+  display: flex; align-items: center; width: 100%; border: 0; background: none;
+  color: var(--color-sidebarItemText); font: inherit; text-align: left; cursor: pointer;
+  text-decoration: none; border-left: 4px solid transparent; position: relative;
+}
+.row:hover { background: var(--color-sidebarItemBackgroundHover); }
+.row.active { border-left-color: var(--color-sidebarItemTextSelected); color: var(--color-sidebarItemTextSelected); }
+/* sub rows use the accent variable for the active border (Account.tsx) */
+.row.sub.active { border-left-color: var(--color-sidebarItemAccentSelected); }
+.row.bold { font-weight: 600; }
+
+/* Top-level rows (Item.tsx): 15px/500, 9px vertical, 19px visual left edge
+   (15px padding + 4px border), 15px icon, 8px gap. */
+.row.top { font-size: 15px; font-weight: 500; padding: 9px 10px 9px 15px; }
+.row.top .icon { width: 15px; height: 15px; margin-right: 8px; flex-shrink: 0; }
+.row.top .chev { margin-left: auto; width: 12px; height: 12px; opacity: 0.6; }
+.row.top.parent { position: sticky; top: 0; z-index: 2; background: var(--color-sidebarBackground); }
+.row.top.parent:hover { background: var(--color-sidebarItemBackgroundHover); }
+
+/* Sub rows (accountNameStyle): 13px, 4px vertical, indented by depth. */
+.row.sub { padding: 4px 15px 4px calc(6px + var(--depth, 1) * 16px); margin: -2px 0 2px; }
+.row.sub .icon { width: 12px; height: 12px; margin-right: 8px; flex-shrink: 0; }
+.row.group { font-weight: 600; margin-top: 13px; margin-bottom: 5px; }
+.row.group .label { border-bottom: 1.5px solid rgba(255, 255, 255, 0.4); padding-bottom: 3px; }
+.row.group .chev { width: 10px; height: 10px; margin-right: 6px; opacity: 0.6; flex-shrink: 0; }
+.row.action { color: var(--color-sidebarBudgetName); }
+
+.icon svg, .chev svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+.chev svg { transition: transform 0.12s; }
+.row[aria-expanded='true'] .chev svg { transform: rotate(90deg); }
+
+.balance { margin-left: auto; padding-left: 8px; white-space: nowrap; }
+.dot { width: 5px; height: 5px; border-radius: 5px; margin-right: 6px; flex-shrink: 0; transition: transform 0.3s; }
+.dot.ok { background: var(--color-sidebarItemBackgroundPositive); }
+.dot.pending { background: var(--color-sidebarItemBackgroundPending); }
+.dot.failed { background: var(--color-sidebarItemBackgroundFailed); }
+.dot.none { visibility: hidden; }
+.row.active .dot { background: var(--color-sidebarItemAccentSelected); transform: translateX(-4.5px); }
+
+.content { flex: 1; display: flex; flex-direction: column; background: var(--color-pageBackground); color: var(--color-pageText); }
+.controls {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px;
+  font-size: 12px; border-bottom: 1px solid var(--color-menuBorder);
+}
+.controls-note { opacity: 0.7; }
+.page { padding: 40px; }
+.page h1 { font-weight: 600; margin: 0 0 8px; }
+.page p { opacity: 0.8; }
+
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <header class="budget-name">Test Budget</header>
+  <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+  <footer class="footer"><span>No server</span><span>Help</span></footer>
+</aside>
+<main class="content">
+  <div class="controls">
+    <strong>Prototype controls</strong><span class="controls-note">— not part of the proposed design</span>
+    <label>Theme <select id="theme-select">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="midnight">Midnight</option>
+    </select></label>
+    <label>Data <select id="dataset-select">
+      <option value="small">4+4 accounts / 1 dashboard</option>
+      <option value="large">32 accounts / 3 dashboards</option>
+    </select></label>
+    <button id="reset-btn" type="button">Reset prototype state</button>
+  </div>
+  <div class="page"><h1 id="page-title"></h1><p id="page-sub">This pane stands in for the selected page.</p></div>
+</main>
+<script>
+const ICONS = {"add":"<svg\n      viewBox=\"0 0 24 24\"\n      version=\"1.1\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n    >\n      <path\n        fill=\"black\"\n        className=\"path\"\n        d=\"M23,11.5 L23,11.5 L23,11.5 C23,12.3284271 22.3284271,13 21.5,13 L1.5,13 L1.5,13 C0.671572875,13 1.01453063e-16,12.3284271 0,11.5 L0,11.5 L0,11.5 C-1.01453063e-16,10.6715729 0.671572875,10 1.5,10 L21.5,10 L21.5,10 C22.3284271,10 23,10.6715729 23,11.5 Z\"\n      />\n      <path\n        fill=\"black\"\n        className=\"path\"\n        d=\"M11.5,23 C10.6715729,23 10,22.3284271 10,21.5 L10,1.5 C10,0.671572875 10.6715729,1.52179594e-16 11.5,0 C12.3284271,-1.52179594e-16 13,0.671572875 13,1.5 L13,21.5 C13,22.3284271 12.3284271,23 11.5,23 Z\"\n      />\n    </svg>","calendar-3":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><title>calendar-3</title><path d=\"M7.5,10.5h-1a1,1,0,1,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M12.5,10.5h-1a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M17.5,10.5h-1a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M7.5,14.5h-1a1,1,0,1,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M12.5,14.5h-1a1,1,0,1,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M17.5,14.5h-1a1,1,0,1,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M7.5,18.5h-1a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M12.5,18.5h-1a1,1,0,0,0,0,2h1a1,1,0,1,0,0-2Z\"/><path d=\"M17.5,18.5h-1a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Z\"/><path d=\"M21.5,3H18.75a.25.25,0,0,1-.25-.25V1a1,1,0,0,0-2,0v4.75a.75.75,0,1,1-1.5,0V3.5a.5.5,0,0,0-.5-.5H8.25A.25.25,0,0,1,8,2.751V1A1,1,0,1,0,6,1v4.75a.75.75,0,1,1-1.5,0V3.5A.5.5,0,0,0,4,3H2.5a2,2,0,0,0-2,2V22a2,2,0,0,0,2,2h19a2,2,0,0,0,2-2V5A2,2,0,0,0,21.5,3Zm0,18.5a.5.5,0,0,1-.5.5H3a.5.5,0,0,1-.5-.5V9.5A.5.5,0,0,1,3,9H21a.5.5,0,0,1,.5.5Z\"/></svg>","cheveron-down":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z\"/></svg>","cheveron-right":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M12.95 10.707l.707-.707L8 4.343 6.586 5.757 10.828 10l-4.242 4.243L8 15.657l4.95-4.95z\"/></svg>","cog":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M3.94 6.5L2.22 3.64l1.42-1.42L6.5 3.94c.52-.3 1.1-.54 1.7-.7L9 0h2l.8 3.24c.6.16 1.18.4 1.7.7l2.86-1.72 1.42 1.42-1.72 2.86c.3.52.54 1.1.7 1.7L20 9v2l-3.24.8c-.16.6-.4 1.18-.7 1.7l1.72 2.86-1.42 1.42-2.86-1.72c-.52.3-1.1.54-1.7.7L11 20H9l-.8-3.24c-.6-.16-1.18-.4-1.7-.7l-2.86 1.72-1.42-1.42 1.72-2.86c-.3-.52-.54-1.1-.7-1.7L0 11V9l3.24-.8c.16-.6.4-1.18.7-1.7zM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z\"/></svg>","credit-card":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M18 6V4H2v2h16zm0 4H2v6h16v-6zM0 4c0-1.1.9-2 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm4 8h4v2H4v-2z\"/></svg>","edit-pencil":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M12.3 3.7l4 4L4 20H0v-4L12.3 3.7zm1.4-1.4L16 0l4 4-2.3 2.3-4-4z\"/></svg>","piggy-bank":"<svg\n  viewBox=\"0 0 20 20\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n>\n  <g clip-path=\"url(#clip0)\">\n    <path\n      d=\"M1.85708 7.61205H0.979558C0.448964 7.61205 0 8.04061 0 8.59161V10.816C0 11.265 0.183667 11.6731 0.510186 11.9792C1.12241 12.5302 2.32645 13.469 4.24475 14.3465C4.3876 14.4077 4.51005 14.5506 4.55086 14.6934L5.4896 17.979C5.55083 18.1831 5.73449 18.326 5.95898 18.326H7.42831C7.65279 18.326 7.83646 18.1831 7.89768 17.9586L8.36705 16.1424C8.40787 15.9995 8.55072 15.9179 8.69357 15.9587C9.26498 16.0811 9.87721 16.122 10.4894 16.122C11.1017 16.122 11.7139 16.0607 12.2853 15.9587C12.4281 15.9383 12.571 16.0199 12.6118 16.1424L13.0812 17.9586C13.1424 18.1627 13.3261 18.326 13.5505 18.326H15.0199C15.2444 18.326 15.428 18.1831 15.4893 17.979L16.7137 13.7343C16.7341 13.6527 16.7749 13.571 16.8361 13.5098C17.7545 12.5302 18.3667 11.3466 18.5708 10.0405H19.0606C19.5912 10.0405 20.0197 9.59157 19.9993 9.06098C19.9789 8.55079 19.5299 8.14264 19.0197 8.14264H18.5708C18.0606 4.67338 14.6321 2 10.4894 2C8.71398 2 7.06098 2.48978 5.73449 3.32648C5.14268 2.91834 4.26516 2.59182 3.04071 2.69385C2.55093 2.73467 2.32645 3.30608 2.65297 3.653C3.06112 4.08156 3.44886 4.65297 3.53049 5.38764L1.85708 7.61205ZM4.97942 8.59161C4.51005 8.59161 4.12231 8.20386 4.12231 7.73449C4.12231 7.26512 4.51005 6.87738 4.97942 6.87738C5.44879 6.87738 5.83653 7.26512 5.83653 7.73449C5.83653 8.20386 5.44879 8.59161 4.97942 8.59161Z\"\n      fill=\"white\"\n    />\n  </g>\n  <defs>\n    <clipPath id=\"clip0\">\n      <rect width=\"20\" height=\"20\" fill=\"white\" />\n    </clipPath>\n  </defs>\n</svg>","reports":"<svg\n      viewBox=\"0 0 20 20\"\n      version=\"1.1\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n    >\n      <path\n        d=\"M19,18h-1v-8c0-0.6-0.4-1-1-1c-0.6,0-1,0.4-1,1v8h-3V1c0-0.6-0.4-1-1-1c-0.6,0-1,0.4-1,1v17H8V7c0-0.6-0.4-1-1-1  C6.4,6,6,6.4,6,7v11H3V3c0-0.6-0.4-1-1-1C1.4,2,1,2.4,1,3v15c-0.6,0-1,0.4-1,1c0,0.6,0.4,1,1,1h18c0.6,0,1-0.4,1-1  C20,18.4,19.6,18,19,18z\"\n      />\n    </svg>","store-front":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M18 9.87V20H2V9.87a4.25 4.25 0 0 0 3-.38V14h10V9.5a4.26 4.26 0 0 0 3 .37zM3 0h4l-.67 6.03A3.43 3.43 0 0 1 3 9C1.34 9 .42 7.73.95 6.15L3 0zm5 0h4l.7 6.3c.17 1.5-.91 2.7-2.42 2.7h-.56A2.38 2.38 0 0 1 7.3 6.3L8 0zm5 0h4l2.05 6.15C19.58 7.73 18.65 9 17 9a3.42 3.42 0 0 1-3.33-2.97L13 0z\"/></svg>","tag":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M0 10V2l2-2h8l10 10-10 10L0 10zm4.5-4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z\"/></svg>","tuning":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M17 16v4h-2v-4h-2v-3h6v3h-2zM1 9h6v3H1V9zm6-4h6v3H7V5zM3 0h2v8H3V0zm12 0h2v12h-2V0zM9 0h2v4H9V0zM3 12h2v8H3v-8zm6-4h2v12H9V8z\"/></svg>","wallet":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M0 4c0-1.1.9-2 2-2h15a1 1 0 0 1 1 1v1H2v1h17a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm16.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z\"/></svg>"};
+// Demo datasets. `small` mirrors demo.actualbudget.org exactly (same names
+// and balances). `large` stress-tests the 30+ accounts constraint.
+// sync: 'ok' | 'pending' | 'failed' (connected states) | 'none' (unlinked).
+
+const DATASETS = {
+  small: {
+    label: '4+4 accounts / 1 dashboard',
+    hasServer: false,
+    dashboards: ['Main'],
+    accounts: {
+      onbudget: [
+        { id: 'boa', name: 'Bank of America', balance: 3391.44, sync: 'ok' },
+        { id: 'ally', name: 'Ally Savings', balance: 2636.69, sync: 'ok' },
+        { id: 'cap1', name: 'Capital One Checking', balance: 125.14, sync: 'none' },
+        { id: 'hsbc', name: 'HSBC', balance: -1023.53, sync: 'none' },
+      ],
+      offbudget: [
+        { id: 'v401k', name: 'Vanguard 401k', balance: 2209.82, sync: 'none' },
+        { id: 'mort', name: 'Mortgage', balance: -299117.87, sync: 'none' },
+        { id: 'house', name: 'House Asset', balance: 364200.0, sync: 'none' },
+        { id: 'roth', name: 'Roth IRA', balance: 4447.18, sync: 'none' },
+      ],
+      closed: [],
+    },
+  },
+  large: {
+    label: '32 accounts / 3 dashboards',
+    hasServer: true,
+    dashboards: ['Main', 'Cash Flow', 'Net Worth'],
+    accounts: {
+      onbudget: [
+        { id: 'boa-chk', name: 'Bank of America Checking', balance: 4821.19, sync: 'ok' },
+        { id: 'boa-sav', name: 'Bank of America Savings', balance: 12003.42, sync: 'ok' },
+        { id: 'ally', name: 'Ally Savings', balance: 2636.69, sync: 'ok' },
+        { id: 'cap1', name: 'Capital One Checking', balance: 125.14, sync: 'pending' },
+        { id: 'hsbc', name: 'HSBC', balance: -1023.53, sync: 'failed' },
+        { id: 'chase-f', name: 'Chase Freedom', balance: -432.1, sync: 'ok' },
+        { id: 'amex', name: 'Amex Gold', balance: -1290.55, sync: 'ok' },
+        { id: 'disc', name: 'Discover It', balance: -88.0, sync: 'ok' },
+        { id: 'wf', name: 'Wells Fargo Checking', balance: 1204.77, sync: 'none' },
+        { id: 'lcu', name: 'Local Credit Union', balance: 8940.12, sync: 'none' },
+        { id: 'cash', name: 'Cash Envelope', balance: 240.0, sync: 'none' },
+        { id: 'venmo', name: 'Venmo', balance: 87.31, sync: 'none' },
+        { id: 'paypal', name: 'PayPal', balance: 152.68, sync: 'ok' },
+        { id: 'apple', name: 'Apple Card', balance: -319.42, sync: 'ok' },
+        { id: 'target', name: 'Target RedCard', balance: -54.13, sync: 'pending' },
+        { id: 'efund', name: 'Emergency Fund', balance: 15000.0, sync: 'ok' },
+        { id: 'vaca', name: 'Vacation Fund', balance: 2450.0, sync: 'ok' },
+        { id: 'xmas', name: 'Christmas Club', balance: 610.0, sync: 'none' },
+        { id: 'hsa', name: 'HSA', balance: 6733.28, sync: 'ok' },
+        { id: 'biz', name: 'Business Checking', balance: 9412.9, sync: 'ok' },
+      ],
+      offbudget: [
+        { id: 'v401k', name: 'Vanguard 401k', balance: 182209.82, sync: 'ok' },
+        { id: 'roth', name: 'Roth IRA', balance: 44447.18, sync: 'ok' },
+        { id: 'brok', name: 'Brokerage', balance: 28112.4, sync: 'ok' },
+        { id: 'c529', name: '529 College Fund', balance: 18220.11, sync: 'ok' },
+        { id: 'mort', name: 'Mortgage', balance: -299117.87, sync: 'none' },
+        { id: 'house', name: 'House Asset', balance: 364200.0, sync: 'none' },
+        { id: 'carloan', name: 'Car Loan', balance: -14220.0, sync: 'ok' },
+        { id: 'car', name: 'Car Asset', balance: 22500.0, sync: 'none' },
+        { id: 'sloan', name: 'Student Loan', balance: -31004.55, sync: 'ok' },
+        { id: 'crypto', name: 'Crypto', balance: 1918.24, sync: 'none' },
+        { id: 'pension', name: 'Pension', balance: 60120.0, sync: 'none' },
+        { id: 'ibonds', name: 'I-Bonds', balance: 10400.0, sync: 'none' },
+      ],
+      closed: [
+        { id: 'oldchase', name: 'Old Chase Checking', balance: 0, sync: 'none' },
+        { id: 'citi', name: 'Citi Double Cash', balance: 0, sync: 'none' },
+      ],
+    },
+  },
+};
+
+// Pure navigation-tree logic. No DOM access — unit-tested in Node.
+
+const DEFAULT_EXPANDED = { accounts: true, onbudget: true, offbudget: true };
+
+function sum(accounts) {
+  return accounts.reduce((total, a) => total + a.balance, 0);
+}
+
+function formatBalance(n) {
+  return n.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+function buildTree(dataset) {
+  const { dashboards, accounts, hasServer } = dataset;
+  const onTotal = sum(accounts.onbudget);
+  const offTotal = sum(accounts.offbudget);
+  const accountLeaf = a => ({
+    id: `acct-${a.id}`, type: 'leaf', label: a.name, balance: a.balance, sync: a.sync,
+  });
+
+  const accountChildren = [
+    { id: 'all-accounts', type: 'leaf', label: 'All accounts', bold: true, balance: onTotal + offTotal },
+    {
+      id: 'onbudget', type: 'parent', label: 'On budget', group: true, balance: onTotal,
+      children: [
+        { id: 'all-onbudget', type: 'leaf', label: 'All on budget', balance: onTotal },
+        ...accounts.onbudget.map(accountLeaf),
+      ],
+    },
+    {
+      id: 'offbudget', type: 'parent', label: 'Off budget', group: true, balance: offTotal,
+      children: [
+        { id: 'all-offbudget', type: 'leaf', label: 'All off budget', balance: offTotal },
+        ...accounts.offbudget.map(accountLeaf),
+      ],
+    },
+  ];
+  if (accounts.closed.length > 0) {
+    accountChildren.push({
+      id: 'closed', type: 'parent', label: 'Closed accounts', group: true,
+      children: accounts.closed.map(accountLeaf),
+    });
+  }
+  accountChildren.push({ id: 'add-account', type: 'action', label: 'Add account' });
+
+  return [
+    { id: 'budget', type: 'leaf', label: 'Budget', icon: 'wallet', top: true },
+    {
+      id: 'reports', type: 'parent', label: 'Reports', icon: 'reports', top: true,
+      children: [
+        ...dashboards.map((name, i) => ({ id: `dash-${i}`, type: 'leaf', label: name })),
+        { id: 'add-dashboard', type: 'action', label: 'Add new dashboard' },
+      ],
+    },
+    { id: 'accounts', type: 'parent', label: 'Accounts', icon: 'piggy-bank', top: true, children: accountChildren },
+    {
+      id: 'customize', type: 'parent', label: 'Customize', icon: 'edit-pencil', top: true,
+      children: [
+        { id: 'payees', type: 'leaf', label: 'Payees', icon: 'store-front' },
+        { id: 'rules', type: 'leaf', label: 'Rules', icon: 'tuning' },
+        { id: 'schedules', type: 'leaf', label: 'Schedules', icon: 'calendar-3' },
+        ...(hasServer ? [{ id: 'bank-sync', type: 'leaf', label: 'Bank Sync', icon: 'credit-card' }] : []),
+        { id: 'tags', type: 'leaf', label: 'Tags', icon: 'tag' },
+        { id: 'settings', type: 'leaf', label: 'Settings', icon: 'cog' },
+      ],
+    },
+  ];
+}
+
+function findChain(nodes, id, trail = []) {
+  for (const node of nodes) {
+    const chain = [...trail, node];
+    if (node.id === id) return chain;
+    if (node.children) {
+      const found = findChain(node.children, id, chain);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+// The row carrying the active highlight: the current page itself when every
+// ancestor is expanded; otherwise the shallowest collapsed ancestor — which
+// is the deepest VISIBLE node on the path (everything above it is expanded).
+function activeRowId(tree, expanded, currentId) {
+  const chain = findChain(tree, currentId);
+  if (!chain) return null;
+  for (const node of chain) {
+    if (node.id === currentId) return currentId;
+    if (!expanded[node.id]) return node.id;
+  }
+  return currentId;
+}
+
+function toggle(expanded, id) {
+  return { ...expanded, [id]: !expanded[id] };
+}
+
+function visibleIds(tree, expanded) {
+  const out = [];
+  const walk = nodes => {
+    for (const node of nodes) {
+      out.push(node.id);
+      if (node.children && expanded[node.id]) walk(node.children);
+    }
+  };
+  walk(tree);
+  return out;
+}
+
+function serializeExpanded(expanded) {
+  return JSON.stringify(expanded);
+}
+
+function deserializeExpanded(str) {
+  try {
+    const val = JSON.parse(str);
+    if (val && typeof val === 'object' && !Array.isArray(val)) return val;
+  } catch {
+    // fall through to defaults
+  }
+  return { ...DEFAULT_EXPANDED };
+}
+
+// Rendering + interaction. data.js and logic.js are inlined above by build.mjs.
+
+const STORAGE = {
+  expanded: 'actual-sidenav-proto.expanded',
+  theme: 'actual-sidenav-proto.theme',
+  dataset: 'actual-sidenav-proto.dataset',
+};
+
+// localStorage can throw on file:// in some browsers (Safari local-file
+// restrictions, private browsing). Degrade to in-memory state.
+const memoryStore = {};
+const store = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch { return memoryStore[key] ?? null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch { memoryStore[key] = value; }
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch { delete memoryStore[key]; }
+  },
+};
+
+const params = new URLSearchParams(location.search);
+let datasetKey = params.get('data') || store.get(STORAGE.dataset) || 'small';
+if (!DATASETS[datasetKey]) datasetKey = 'small';
+let theme = params.get('theme') || store.get(STORAGE.theme) || 'dark';
+let expanded = deserializeExpanded(store.get(STORAGE.expanded));
+if (params.get('collapsed')) {
+  for (const id of params.get('collapsed').split(',')) expanded[id] = false;
+}
+if (params.get('open')) {
+  for (const id of params.get('open').split(',')) expanded[id] = true;
+}
+let tree = buildTree(DATASETS[datasetKey]);
+
+const nav = document.getElementById('nav');
+
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function currentPage() {
+  const id = location.hash.replace(/^#\//, '');
+  return findChain(tree, id)?.at(-1).type === 'leaf' ? id : 'budget';
+}
+
+function iconHtml(name) {
+  return name && ICONS[name] ? `<span class="icon" aria-hidden="true">${ICONS[name]}</span>` : '';
+}
+const chevHtml = `<span class="chev" aria-hidden="true">${ICONS['cheveron-right']}</span>`;
+
+function rowHtml(node, depth, activeId) {
+  const active = node.id === activeId ? ' active' : '';
+  const label = `<span class="label">${esc(node.label)}</span>`;
+  const bal = node.balance !== undefined ? `<span class="balance">${formatBalance(node.balance)}</span>` : '';
+  const current = node.id === currentPage() ? ' aria-current="page"' : '';
+
+  if (node.type === 'parent') {
+    const isOpen = !!expanded[node.id];
+    const kids = isOpen ? node.children.map(c => rowHtml(c, depth + 1, activeId)).join('') : '';
+    if (node.top) {
+      return `<button id="row-${node.id}" class="row top parent${active}" aria-expanded="${isOpen}" data-toggle="${node.id}">${iconHtml(node.icon)}${label}${chevHtml}</button>${kids}`;
+    }
+    // group rows: subtotal only while collapsed (expanded groups delegate it
+    // to their summary leaf)
+    return `<button id="row-${node.id}" class="row sub group${active}" style="--depth:${depth}" aria-expanded="${isOpen}" data-toggle="${node.id}">${chevHtml}${label}${isOpen ? '' : bal}</button>${kids}`;
+  }
+
+  if (node.type === 'action') {
+    return `<button class="row sub action" style="--depth:${depth}" data-action="${esc(node.label)}">${iconHtml('add')}${label}</button>`;
+  }
+
+  if (node.top) {
+    return `<a id="row-${node.id}" class="row top${active}" href="#/${node.id}"${current}>${iconHtml(node.icon)}${label}</a>`;
+  }
+  const dot = node.sync ? `<span class="dot ${node.sync}" aria-hidden="true"></span>` : '';
+  const bold = node.bold ? ' bold' : '';
+  return `<a id="row-${node.id}" class="row sub${bold}${active}" style="--depth:${depth}" href="#/${node.id}"${current}>${dot}${iconHtml(node.icon)}${label}${bal}</a>`;
+}
+
+function render(focusId) {
+  const activeId = activeRowId(tree, expanded, currentPage());
+  nav.innerHTML = tree.map(n => rowHtml(n, 0, activeId)).join('');
+  const chain = findChain(tree, currentPage());
+  document.getElementById('page-title').textContent = chain.at(-1).label;
+  document.getElementById('page-sub').textContent =
+    `This pane stands in for the “${chain.map(n => n.label).join(' → ')}” page.`;
+  if (focusId) document.getElementById('row-' + focusId)?.focus();
+}
+
+nav.addEventListener('click', e => {
+  const toggleBtn = e.target.closest('[data-toggle]');
+  if (toggleBtn) {
+    expanded = toggle(expanded, toggleBtn.dataset.toggle);
+    store.set(STORAGE.expanded, serializeExpanded(expanded));
+    render(toggleBtn.dataset.toggle);
+    return;
+  }
+  const actionBtn = e.target.closest('[data-action]');
+  if (actionBtn) {
+    document.getElementById('page-sub').textContent =
+      `(Prototype) “${actionBtn.dataset.action}” would open its existing flow here.`;
+  }
+});
+
+window.addEventListener('hashchange', () => render(currentPage()));
+
+const themeSel = document.getElementById('theme-select');
+const dataSel = document.getElementById('dataset-select');
+function applyTheme() { document.documentElement.dataset.theme = theme; }
+themeSel.value = theme;
+dataSel.value = datasetKey;
+applyTheme();
+themeSel.addEventListener('change', () => {
+  theme = themeSel.value;
+  store.set(STORAGE.theme, theme);
+  applyTheme();
+});
+dataSel.addEventListener('change', () => {
+  datasetKey = dataSel.value;
+  store.set(STORAGE.dataset, datasetKey);
+  tree = buildTree(DATASETS[datasetKey]);
+  render();
+});
+document.getElementById('reset-btn').addEventListener('click', () => {
+  Object.values(STORAGE).forEach(k => store.remove(k));
+  location.hash = '';
+  location.reload();
+});
+
+render();
+
+</script>
+</body>
+</html>
